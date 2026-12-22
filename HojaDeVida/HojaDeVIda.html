@@ -51,19 +51,42 @@
             border-radius: 4px;
         }
 
-        .banner-slider img {
+        .banner-slider > img,
+        .banner-loop-slot {
             flex: 0 0 auto;
-            width: calc(50% - 8px); /* Muestra aprox. dos imágenes si la pantalla es grande */
+            width: calc(50% - 8px); /* Muestra aprox. dos elementos si la pantalla es grande */
             min-width: 450px;
-            height: auto;
-            object-fit: cover;
+            aspect-ratio: 16 / 9;
             border-radius: 6px;
             scroll-snap-align: start;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            background-color: #0f172a;
+        }
+
+        .banner-slider > img {
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: cover;
+        }
+
+        .banner-loop-slot img,
+        .banner-loop-slot video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .banner-loop-slot img.is-active,
+        .banner-loop-slot video.is-active {
+            display: block;
         }
 
         @media (max-width: 768px) {
-            .banner-slider img {
+            .banner-slider > img,
+            .banner-loop-slot {
                 width: 100%; /* En pantallas pequeñas se adapta al ancho completo */
                 min-width: 100%;
             }
@@ -170,18 +193,17 @@
         }
 
         a {
-    color: #ffffff;
-    text-decoration: none; /* Opcional: quita el subrayado predeterminado */
-}
+            color: #ffffff;
+            text-decoration: none;
+        }
 
-/* Es buena práctica definir también los estados para que no cambie de color al hacer clic */
-a:visited {
-    color: #ffffff;
-}
+        a:visited {
+            color: #ffffff;
+        }
 
-a:hover {
-    color: #e2e8f0; /* Opcional: un tono gris claro al pasar el cursor para que se note la interacción */
-}
+        a:hover {
+            color: #e2e8f0;
+        }
     </style>
 </head>
 <body>
@@ -193,34 +215,51 @@ a:hover {
            Translate to English 🇺🇸
         </a></span>
         <div class="banner-slider">
-            <img src="01.jpg" alt="Desarrollo Multiplataforma - .NET MAUI, Capacitor, Blazor">
-            <img src="02.jpg" alt="Entorno de Servidores - Java, Node.js, C++, Visual Studio">
+            <div class="banner-loop-slot" id="bannerLoopSlot" aria-label="Ciclo de imagen y animación">
+                <img id="loopImage" class="is-active" src="01.jpg" alt="Desarrollo Multiplataforma - .NET MAUI, Capacitor, Blazor">
+                <video id="loopVideo" muted playsinline preload="metadata">
+                    <source src="video_1.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="banner-loop-slot" id="bannerLoopSlot2" aria-label="Ciclo de imagen y animación de servidores">
+                <img id="loopImage2" class="is-active" src="02.jpg" alt="Entorno de Servidores - Java, Node.js, C++, Visual Studio">
+                <video id="loopVideo2" muted playsinline preload="metadata">
+                    <source src="video_2.mp4" type="video/mp4">
+                </video>
+            </div>
         </div>
 
         <div class="profile-section">
             <div class="profile-text">
                 <h1>Ramón Quintero</h1>
-                <p>Desarrollador de aplicaciones y entusiasta tecnológico con 32 años de trayectoria en la creación, facilitación e instrucción de arquitecturas modernas y robustas. Especializado en soluciones multiplataforma, automatización de sistemas multimedia e integración de herramientas avanzadas de inteligencia artificial para la optimización de procesos y entornos empresariales. Docente y guía en el uso de herramientas de desarrollo</p>
             </div>
-            <img src="IMG-20220605-WA0000-removebg-preview.png" alt="Ramón Quintero" class="profile-avatar" onerror="this.style.display='none'">
+            <p>Desarrollador de aplicaciones, entusiasta tecnológico con 34 años de trayectoria en arquitecturas modernas y robustas. Orientado al liderazgo con fuertes conocimientos como SCRUM Master. Especializado en API REST y en la integración de herramientas avanzadas de inteligencia artificial para la optimización de procesos y entornos empresariales. Líder, Docente, coordinador de equipos de trabajo y asesor en herramientas tecnológicas. Caracas, Venezuela</p>
         </div>
 
         <div class="skills-section">
             <h2>Habilidades Clave</h2>
             <div class="badges-container">
+                <span class="badge" translate="no">SCRUM Master</span>
+                <span class="badge" translate="no">Coordinador I&D</span>
+                <span class="badge" translate="no">Lider de proyecto</span>
+                <span class="badge" translate="no">Senior developer</span>
                 <span class="badge" translate="no">.NET MAUI</span>
                 <span class="badge" translate="no">Visual Studio C# </span>
                 <span class="badge" translate="no">Java</span>
                 <span class="badge" translate="no">Capacitor</span>
                 <span class="badge" translate="no">Electron</span>
                 <span class="badge" translate="no">Node.js</span>
-                <span class="badge" translate="no">Sql Server MySQL PostgreSQL Oracle</span>
+                <span class="badge" translate="no">React</span>
+                <span class="badge" translate="no">Sql Server Transcat-SQL</span>
+                <span class="badge" translate="no">Oracle PL/SQL</span>
+                <span class="badge" translate="no">MySQL MongoDB</span>
+
                 <span class="badge" translate="no">.NET Blazor</span>
             </div>
         </div>
 
         <div class="certificates-section">
-            <h2>Certificaciones y Logros</h2>
+            <h2>Certificaciones y Logros resaltantes</h2>
             <div class="certificates-slider">
                 <span translate="no">
                 <img src="titulo-fondo-negro.jpg" alt="Titulo UCV">
@@ -237,7 +276,7 @@ a:hover {
         <div class="certificates-section">
             <h2>Portafolio</h2>
             <div class="certificates-slider">
-                <span class="badge">Libro diario contable: <a href="https://librocontable.vercel.app/Librodiario.html" target="_blank">https://librocontable.vercel.app/Librodiario.html</a></span>
+                <span class="badge">PortalSpot / SpotTimer: <a href="https://pzsistemas.vercel.app/productos.html" target="_blank">Productos hechos para mi emprendimiento</a></span>
                 <span class="badge">Prototipo básico en BLAZOR: <a href="https://ramonquintero2904.github.io/aaa/ " target="_blank">https://ramonquintero2904.github.io/aaa/ </a></span>
                 <span class="badge">Generación de contenidos en YouTube: (<a href="https://www.youtube.com/@MundoVirtualFM" target="_blank">https://www.youtube.com/@MundoVirtualFM</a>).</span>
             </div>
@@ -253,12 +292,97 @@ a:hover {
             </span>
         </div>
 
-
         <footer>
-            &copy; Ramón Quintero — <a href="tel:+584129145076" target="_blank">+58 412 914 50 76</a> - <a href="mailto:ramonquintero0309@gmail.com" target="_blank">ramonquintero0309@gmail.com</a> - Junio 2026
+            &copy; Ramón Quintero — <a href="tel:+584129145076" target="_blank">+58 412 914 50 76</a> - <a href="mailto:ramonquintero0309@gmail.com" target="_blank">ramonquintero0309@gmail.com</a> - Diciembre 2026
         </footer>
 
     </div>
+
+    <script>
+        (function () {
+            const IMAGE_DURATION_MS = 2000; // Tiempo que se muestra la imagen antes del video
+            const FALLBACK_VIDEO_MS = 8000; // Respaldo si el video tarda en reportar 'ended'
+
+            function initBannerLoop(slotId, imgId, videoId, initialDelayMs) {
+                const slot = document.getElementById(slotId);
+                const img = document.getElementById(imgId);
+                const video = document.getElementById(videoId);
+
+                if (!slot || !img || !video) return;
+
+                let timerId = null;
+                let isPaused = false;
+                let showingImage = true;
+
+                function clearTimer() {
+                    if (timerId !== null) {
+                        clearTimeout(timerId);
+                        timerId = null;
+                    }
+                }
+
+                function showImage() {
+                    clearTimer();
+                    showingImage = true;
+                    video.pause();
+                    video.classList.remove('is-active');
+                    img.classList.add('is-active');
+
+                    if (!isPaused) {
+                        timerId = setTimeout(showVideo, IMAGE_DURATION_MS);
+                    }
+                }
+
+                function showVideo() {
+                    clearTimer();
+                    showingImage = false;
+                    img.classList.remove('is-active');
+                    video.classList.add('is-active');
+                    video.currentTime = 0;
+
+                    const playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {
+                            timerId = setTimeout(showImage, FALLBACK_VIDEO_MS);
+                        });
+                    }
+
+                    const durationMs = Number.isFinite(video.duration) && video.duration > 0
+                        ? (video.duration * 1000) + 500
+                        : FALLBACK_VIDEO_MS;
+                    timerId = setTimeout(showImage, durationMs);
+                }
+
+                video.addEventListener('ended', showImage);
+
+                slot.addEventListener('mouseenter', () => {
+                    isPaused = true;
+                    clearTimer();
+                    if (!showingImage) {
+                        video.pause();
+                    }
+                });
+
+                slot.addEventListener('mouseleave', () => {
+                    isPaused = false;
+                    if (showingImage) {
+                        timerId = setTimeout(showVideo, IMAGE_DURATION_MS);
+                    } else {
+                        video.play().catch(() => {});
+                        const remainingMs = Number.isFinite(video.duration) && video.duration > 0
+                            ? Math.max(1000, (video.duration - video.currentTime) * 1000 + 500)
+                            : FALLBACK_VIDEO_MS;
+                        timerId = setTimeout(showImage, remainingMs);
+                    }
+                });
+
+                timerId = setTimeout(showVideo, initialDelayMs);
+            }
+
+            initBannerLoop('bannerLoopSlot', 'loopImage', 'loopVideo', IMAGE_DURATION_MS);
+            initBannerLoop('bannerLoopSlot2', 'loopImage2', 'loopVideo2', IMAGE_DURATION_MS + 1500);
+        })();
+    </script>
 
 </body>
 </html>
